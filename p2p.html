@@ -20,7 +20,7 @@ textarea{min-height:110px}
 button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--accent);color:#fff;cursor:pointer}
 button.alt{background:#2f80ed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hide{display:none!important}.nav{text-align:center;margin:0 0 12px}.nav a{color:var(--accent);font-weight:700;text-decoration:none}.nav a:hover{text-decoration:underline}
+.hide{display:none!important}.single{grid-template-columns:1fr!important;max-width:480px;margin:0 auto}.nav{text-align:center;margin:0 0 12px}.nav a{color:var(--accent);font-weight:700;text-decoration:none}.nav a:hover{text-decoration:underline}
 .track{direction:ltr;position:relative;background:var(--road);border-radius:14px;overflow:hidden;border:4px solid #222}
 .lane{position:relative;height:62px;border-bottom:3px dashed rgba(255,255,255,.55)}
 .lane:last-child{border-bottom:0}
@@ -53,7 +53,7 @@ button.alt{background:#2f80ed}
 <div id="warn" class="warn hide">⚠️</div>
 
 <div id="home" class="tabs">
- <div class="card"><h2>👩‍🏫 مامۆستا</h2>
+ <div class="card" id="tcard"><h2>👩‍🏫 مامۆستا</h2>
   <label>وشەکان (هەر وشەیەک لە دێڕێک)</label>
   <textarea id="words">apple
 school
@@ -78,7 +78,7 @@ bridge</textarea>
   <label>وشەی دروست بۆ گەیشتن بە کۆتایی</label>
   <input id="target" type="number" min="3" max="20" value="10">
   <div class="row" style="margin-top:12px"><button id="create">🎮 یاری نوێ دروست بکە</button></div></div>
- <div class="card"><h2>🧒 قوتابی</h2>
+ <div class="card" id="scard"><h2>🧒 قوتابی</h2>
   <label>کۆدی یاری</label><input id="jcode" maxlength="4" style="direction:ltr;text-transform:uppercase;text-align:center;font-size:1.4rem">
   <label>ناوی تۆ</label><input id="jname" maxlength="14">
   <div class="row" style="margin-top:12px"><button class="alt" id="join">➕ بچۆ ناو یاری</button></div></div>
@@ -111,6 +111,8 @@ bridge</textarea>
 <script>
 const EMO=["🚗","🏎️","🚙","🚕","🚓"],SEC=25,PFX="sprace-",ABC="ABCDEFGHJKLMNPQRSTUVWXYZ";
 const $=id=>document.getElementById(id);
+function role(){const t=location.hash==="#teacher";$("tcard").classList.toggle("hide",!t);$("scard").classList.toggle("hide",t);document.querySelector(".nav").classList.toggle("hide",!t);$("home").classList.add("single")}
+role();addEventListener("hashchange",role);
 let peer=null,conns=[],hostConn=null,me=null,code="",isHost=false,G=null,PL=[],answered=0,evalRound=0,lastRound=0,tkey="",hostQ=[],words=[],entered=false;const cars={};
 function warn(t){const w=$("warn");w.textContent=t;w.classList.remove("hide")}
 function lines(s){return s.split("\n").map(x=>x.trim()).filter(Boolean)}
