@@ -20,7 +20,7 @@ textarea{min-height:110px}
 button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--accent);color:#fff;cursor:pointer}
 button.alt{background:#2f80ed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hide{display:none!important}
+.hide{display:none!important}.nav{text-align:center;margin:0 0 12px}.nav a{color:var(--accent);font-weight:700;text-decoration:none}.nav a:hover{text-decoration:underline}
 .track{direction:ltr;position:relative;background:var(--road);border-radius:14px;overflow:hidden;border:4px solid #222}
 .lane{position:relative;height:62px;border-bottom:3px dashed rgba(255,255,255,.55)}
 .lane:last-child{border-bottom:0}
@@ -49,8 +49,7 @@ button.alt{background:#2f80ed}
 <body>
 <div class="wrap">
 <h1>🏁 پێشبرکێی سپێلینگ ئۆنلاین 🏎️</h1>
-<p style="text-align:center"><a href="offline.html">🎮 ئۆفلاین (یەک شاشە)</a> • <a href="p2p.html">🔗 وەشانی بێ داتابەیس</a></p>
-<p style="text-align:center"><a href="offline.html">🎮 یاری ئۆفلاین (لەسەر یەک ئامێر)</a></p>
+<p class="nav"><a href="offline.html">🎮 ئۆفلاین (یەک شاشە)</a> • <a href="p2p.html">🔗 وەشانی بێ داتابەیس</a></p>
 <div id="warn" class="warn hide">⚠️</div>
 
 <div id="home" class="tabs">
@@ -181,6 +180,7 @@ function render(){
    const n=document.createElement("span");n.className="lname";n.textContent=p.name;
    const c=document.createElement("span");c.className="car";c.textContent=EMO[i];cars[p.id]=c;l.append(n,c);tr.appendChild(l)})}
  PL.forEach(p=>{if(cars[p.id])cars[p.id].style.left=(2+Math.min(1,(G.pos[p.id]||0)/G.target)*88)+"%"});
+ $("track").classList.toggle("hide",!PL.length);
  const lob=G.state==="lobby",over=G.state==="over";
  $("lobby").classList.toggle("hide",!lob);$("round").classList.toggle("hide",lob);
  if(lob){$("codeBig").textContent=code;$("plist").textContent=PL.length?PL.map((p,i)=>EMO[i]+" "+p.name).join("  •  "):"هیچ قوتابییەک نەهاتووە";
